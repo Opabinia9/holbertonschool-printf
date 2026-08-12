@@ -53,8 +53,10 @@ int specifier(flag *, va_list, const char *, int);
 int prntc(flag *, va_list);
 int prnts(flag *, va_list);
 int prntd(flag *, va_list);
+int prntR(flag *, va_list);
 int prntund(flag *, const char *, int);
 int prntchar(char);
+ssize_t rwrite(int fildes, const void *buf, size_t nbyte);
 
 int _printf(const char *format, ...);
 

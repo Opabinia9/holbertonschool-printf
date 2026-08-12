@@ -40,5 +40,9 @@ int main(void)
     printf("Len:[%d]\n", len2);
     _printf("Unknown:[%r]\n");
     printf("Unknown:[%r]\n");
+    _printf("%Rc\n", 9);
+    printf("ccccccccc\n");
+    _printf("Q%R%c\n", 5, 'a');
+    printf("aaaaa\n");
     return (0);
 }

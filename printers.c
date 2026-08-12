@@ -7,7 +7,7 @@
  */
 int prntchar(char a)
 {
-	return (write(1, &a, 1));
+	return (rwrite(1, &a, 1));
 }
 
 /**
@@ -21,6 +21,7 @@ int prntc(flag *flager, va_list varg)
 	char c = va_arg(varg, int);
 	char *a;
 	int n;
+	int ret = 0;
 
 	if (flager == NULL)
 		return (0);
@@ -40,9 +41,9 @@ int prntc(flag *flager, va_list varg)
 	else
 		a[n - 1] = c;
 
-	write(1, a, n);
+	ret = rwrite(1, a, n);
 	free(a);
-	return (n);
+	return (ret);
 }
 
 /**
@@ -82,14 +83,14 @@ int prnts(flag *flager, va_list varg)
 			for (i = wn; n >= 0;)
 				str2[i--] = str[n--];
 		}
-		write(1, str2, wn);
+		wn = rwrite(1, str2, wn);
 		free(str2);
 		free(str);
 		return (wn);
 	}
 	else
 	{
-		write(1, str, len);
+		len = rwrite(1, str, len);
 		free(str);
 		return (len);
 	}
@@ -121,7 +122,7 @@ int prntund(flag *flager, const char *format, int pos)
 	{
 		str[cc++] = format[fpos++];
 	}
-	write(1, str, cc);
+	cc = rwrite(1, str, cc);
 	free(str);
 	return (cc);
 }
@@ -209,12 +210,12 @@ int prntd(flag *flager, va_list varg)
 					str2[y--] = str[x--];
 			}
 		}
-		write(1, str2, wn);
+		wn = rwrite(1, str2, wn);
 		free(str2);
 		free(str);
 		return (wn);
 	}
-	y = write(1, str, len);
+	y = rwrite(1, str, len);
 	free(str);
 	return (y);
 }
