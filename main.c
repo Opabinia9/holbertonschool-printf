@@ -46,7 +46,7 @@ int main(void)
     printf("aaaaa\n");
 	_printf("%R%i\n", 42, 42);
 	printf("424242424242424242424242424242424242424242424242424242424242424242424242424242424242\n");
-    _printf("%R%s\n", 5, "FUCKOFF");
-    printf("FUCKOFFFUCKOFFFUCKOFFFUCKOFFFUCKOFF\n");
+    _printf("%R%s\n", 5, "HELLO");
+    printf("HELLOHELLOHELLOHELLOHELLO\n");
     return (0);
 }
